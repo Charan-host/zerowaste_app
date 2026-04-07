@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeroWaste | Midnight Glass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="site-header">
+      <div class="brand-mark">ZW</div>
+      <div class="header-tools">
+        <nav class="site-nav">
+          <a href="#overview">Overview</a>
+          <a href="#inventory">Inventory</a>
+          <a href="#impact">Impact</a>
+        </nav>
+        <span class="connection-pill" id="connectionStatus">Connecting Backend</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="hero-copy glass-card">
+          <p class="eyebrow">ZeroWaste Intelligent System</p>
+          <h1>Midnight Glass control for smarter kitchens and less waste.</h1>
+          <p class="hero-text">
+            Track fresh food, predict spoilage, automate consumption habits, and surface recipes
+            before ingredients are lost. Built as a premium black-and-glass dashboard in pure
+            HTML, CSS, and JavaScript.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="openScanner" type="button">Open QR Scanner</button>
+            <a class="secondary-button" href="#inventory">Explore Inventory</a>
+          </div>
+          <div class="hero-stats">
+            <article>
+              <span class="stat-value" id="heroRiskScore">0%</span>
+              <span class="stat-label">Waste risk intercepted</span>
+            </article>
+            <article>
+              <span class="stat-value" id="heroSavings">$0</span>
+              <span class="stat-label">Estimated monthly savings</span>
+            </article>
+            <article>
+              <span class="stat-value" id="heroUrgent">0</span>
+              <span class="stat-label">Items needing action</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-panels">
+          <article class="glass-card spotlight-card">
+            <div class="panel-heading">
+              <span class="mini-label">Four-stage workflow</span>
+              <span class="status-pill urgent">Live Prediction</span>
+            </div>
+            <div class="workflow-grid">
+              <div class="workflow-step">
+                <span>01</span>
+                <h2>Track</h2>
+                <p>QR intake plus smart shelf-life presets for loose produce.</p>
+              </div>
+              <div class="workflow-step">
+                <span>02</span>
+                <h2>Predict</h2>
+                <p>Risk scoring driven by item age, habits, and partial usage.</p>
+              </div>
+              <div class="workflow-step">
+                <span>03</span>
+                <h2>Automate</h2>
+                <p>One-click consumption, gentle reminders, and dynamic sorting.</p>
+              </div>
+              <div class="workflow-step">
+                <span>04</span>
+                <h2>Recover</h2>
+                <p>Urgency-based recipe prompts to rescue ingredients in time.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card radar-card">
+            <div class="panel-heading">
+              <span class="mini-label">Behavioral engine</span>
+              <span class="status-pill fresh">Learning Active</span>
+            </div>
+            <div class="risk-ring">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="56"></circle>
+                <circle cx="70" cy="70" r="56" id="riskStroke"></circle>
+              </svg>
+              <div class="risk-ring-copy">
+                <strong id="riskScoreValue">0</strong>
+                <span>Waste Risk Score</span>
+              </div>
+            </div>
+            <div class="insight-list">
+              <div>
+                <span class="insight-title">Consumption cadence</span>
+                <strong id="consumptionCadence">0.0 days</strong>
+              </div>
+              <div>
+                <span class="insight-title">Partial-item loss</span>
+                <strong id="partialLoss">0%</strong>
+              </div>
+              <div>
+                <span class="insight-title">Rescue opportunity</span>
+                <strong id="rescueOpportunity">0 meals queued</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="entry-section">
+        <article class="glass-card entry-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Smart Entry Module</p>
+              <h2>Track new ingredients with automatic shelf-life intelligence.</h2>
+            </div>
+            <button class="ghost-button" id="simulateScan" type="button">Simulate QR Intake</button>
+          </div>
+
+          <div class="entry-layout">
+            <form id="foodForm" class="entry-form">
+              <label>
+                Item Name
+                <input type="text" id="foodName" name="foodName" placeholder="Bananas" required>
+              </label>
+              <label>
+                Quantity
+                <input type="number" id="foodQuantity" name="foodQuantity" min="1" step="1" value="1" required>
+              </label>
+              <label>
+                Unit
+                <select id="foodUnit" name="foodUnit">
+                  <option value="pcs">pcs</option>
+                  <option value="kg">kg</option>
+                  <option value="pack">pack</option>
+                  <option value="bottle">bottle</option>
+                </select>
+              </label>
+              <label>
+                Bought On
+                <input type="date" id="purchaseDate" name="purchaseDate" required>
+              </label>
+              <label>
+                Shelf Life
+                <input type="number" id="shelfLifeDays" name="shelfLifeDays" min="1" step="1" value="4" required>
+              </label>
+              <label>
+                Stored In
+                <select id="storageLocation" name="storageLocation">
+                  <option value="Pantry">Pantry</option>
+                  <option value="Fridge">Fridge</option>
+                  <option value="Freezer">Freezer</option>
+                  <option value="Counter">Counter</option>
+                </select>
+              </label>
+              <div class="preset-row" id="presetRow"></div>
+              <button class="primary-button" type="submit">Add to Inventory</button>
+            </form>
+
+            <div class="preset-preview">
+              <div class="preview-card">
+                <span class="mini-label">Database preset</span>
+                <h3 id="presetTitle">Bananas</h3>
+                <p id="presetDescription">Auto-applies a 4 day shelf life with counter storage.</p>
+                <div class="preview-metrics">
+                  <div>
+                    <span>Typical life</span>
+                    <strong id="presetLife">4 days</strong>
+                  </div>
+                  <div>
+                    <span>Storage</span>
+                    <strong id="presetStorage">Counter</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="scan-card">
+                <span class="mini-label">Camera overlay</span>
+                <div class="scanner-preview">
+                  <div class="scan-frame"></div>
+                  <div class="scan-line"></div>
+                </div>
+                <p>Glass-framed scan intake for packaged goods and fast household logging.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="inventory-section" id="inventory">
+        <article class="glass-card inventory-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Intelligent Tracking</p>
+              <h2>Urgent items rise to the surface with condition-based glows.</h2>
+            </div>
+            <div class="inventory-filters">
+              <button class="filter-button active" data-filter="all">All</button>
+              <button class="filter-button" data-filter="urgent">Urgent</button>
+              <button class="filter-button" data-filter="use-soon">Use Soon</button>
+              <button class="filter-button" data-filter="fresh">Fresh</button>
+              <button class="filter-button" data-filter="expired">Expired</button>
+            </div>
+          </div>
+
+          <div class="inventory-meta">
+            <div>
+              <span class="mini-label">Smart reminders</span>
+              <strong id="reminderText">No reminders yet. Add your first items to begin tracking.</strong>
+            </div>
+            <div>
+              <span class="mini-label">Predicted waste this week</span>
+              <strong id="weeklyWastePrediction">$0.00 at risk</strong>
+            </div>
+          </div>
+
+          <div id="inventoryGrid" class="inventory-grid"></div>
+        </article>
+      </section>
+
+      <section class="recipe-section">
+        <article class="glass-card recipe-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Recipe Suggestion Engine</p>
+              <h2>Meals generated from ingredients already marked Use Soon or Urgent.</h2>
+            </div>
+            <button class="ghost-button" id="refreshRecipes">Refresh Suggestions</button>
+          </div>
+          <div id="recipeFeed" class="recipe-feed"></div>
+        </article>
+      </section>
+
+      <section class="impact-section" id="impact">
+        <article class="glass-card impact-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Tangible Benefits</p>
+              <h2>Environmental, economic, and educational impact in one view.</h2>
+            </div>
+          </div>
+          <div class="impact-grid">
+            <div class="impact-panel">
+              <span class="mini-label">Environmental</span>
+              <strong id="wasteReduced">0.0 kg</strong>
+              <p>Food waste diverted from landfill through timely rescue decisions.</p>
+            </div>
+            <div class="impact-panel">
+              <span class="mini-label">Economic</span>
+              <strong id="moneySaved">$0.00</strong>
+              <p>Estimated household savings created by avoiding spoilage this month.</p>
+            </div>
+            <div class="impact-panel">
+              <span class="mini-label">Educational</span>
+              <strong id="habitInsight">0% habit confidence</strong>
+              <p>Behavior insights encouraging better purchasing, storage, and meal planning.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="scanner-modal hidden" id="scannerModal" aria-hidden="true">
+    <div class="scanner-dialog glass-card">
+      <button class="close-button" id="closeScanner" type="button" aria-label="Close scanner">x</button>
+      <p class="eyebrow">QR Integration</p>
+      <h2>Packaged goods scanner</h2>
+      <div class="scanner-live">
+        <video id="scannerVideo" class="scanner-video hidden" autoplay playsinline muted></video>
+        <div class="scanner-target"></div>
+        <div class="scanner-laser"></div>
+      </div>
+      <p class="scanner-status" id="scannerStatus">Opening camera access for packaged goods scanning.</p>
+      <div class="scanner-result" id="scannerResult">No code detected yet.</div>
+      <p class="scanner-copy">
+        The live preview uses your device camera when available. If camera access is blocked, you can still use the sample scan action.
+      </p>
+      <button class="primary-button" id="mockScanResult" type="button">Scan Sample Item</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

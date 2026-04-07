@@ -1,0 +1,106 @@
+{
+  "shelfLifePresets": {
+    "Bananas": {
+      "days": 4,
+      "storage": "Counter",
+      "description": "Auto-applies a 4 day shelf life with counter storage."
+    },
+    "Tomatoes": {
+      "days": 6,
+      "storage": "Counter",
+      "description": "Balances ripening room-temp storage with a 6 day freshness window."
+    },
+    "Spinach": {
+      "days": 5,
+      "storage": "Fridge",
+      "description": "Short leafy-greens life, prioritized for fast recipe rescue."
+    },
+    "Yogurt": {
+      "days": 8,
+      "storage": "Fridge",
+      "description": "Packaged dairy item suited for scanner intake and gentle reminders."
+    },
+    "Bread": {
+      "days": 5,
+      "storage": "Pantry",
+      "description": "Pantry staple with strong rescue potential through partial use."
+    }
+  },
+  "recipeLibrary": [
+    {
+      "title": "Emergency Market Bowl",
+      "match": [
+        "spinach",
+        "tomatoes",
+        "bread"
+      ],
+      "description": "Saute the urgent greens and tomatoes, then serve over toasted bread with olive oil and herbs."
+    },
+    {
+      "title": "Sunrise Smoothie Rescue",
+      "match": [
+        "bananas",
+        "yogurt"
+      ],
+      "description": "Blend ripe bananas with yogurt and cinnamon to rescue produce right before spoilage."
+    },
+    {
+      "title": "Crisp Tomato Toast",
+      "match": [
+        "tomatoes",
+        "bread"
+      ],
+      "description": "Layer chopped tomatoes over garlic toast for a fast use-soon lunch."
+    },
+    {
+      "title": "Fridge-Cleanout Parfait",
+      "match": [
+        "yogurt",
+        "bananas"
+      ],
+      "description": "Use yogurt as the base, add sliced bananas, nuts, and any remaining fruit for a no-waste breakfast."
+    },
+    {
+      "title": "Wilted Greens Pasta",
+      "match": [
+        "spinach",
+        "tomatoes"
+      ],
+      "description": "Fold spinach and tomatoes into hot pasta with butter and chili for a quick dinner rescue."
+    }
+  ],
+  "packagedCatalog": {
+    "YOGURT-001": {
+      "name": "Yogurt",
+      "quantity": 1,
+      "unit": "cup",
+      "shelfLifeDays": 8,
+      "storageLocation": "Fridge",
+      "estimatedValue": 1.8
+    },
+    "MILK-001": {
+      "name": "Milk",
+      "quantity": 1,
+      "unit": "bottle",
+      "shelfLifeDays": 6,
+      "storageLocation": "Fridge",
+      "estimatedValue": 2.9
+    },
+    "BREAD-001": {
+      "name": "Bread",
+      "quantity": 1,
+      "unit": "loaf",
+      "shelfLifeDays": 5,
+      "storageLocation": "Pantry",
+      "estimatedValue": 2.4
+    }
+  },
+  "inventory": [],
+  "behaviorModel": {
+    "consumedCount": 0,
+    "partialUses": 0,
+    "expiredCount": 0,
+    "habitConfidence": 0,
+    "averageConsumptionDays": 0
+  }
+}
